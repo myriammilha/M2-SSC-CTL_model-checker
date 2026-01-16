@@ -1,0 +1,32 @@
+digraph mon_systeme {
+ subgraph aut1 {
+ /* Liste des n œ uds avec leurs labels s é par é s par des espaces */
+  q1 [ label =" P Q "];
+  q2 [ label =" P "];
+  q3 [ label =" Q "];
+  q4 [ label =""];
+
+ /* Un seul n œ ud initial */
+  q1 [ shape = box ];
+
+ /* Transitions */
+  q1 -> q2 [ label =" a "];
+  q2 -> q3 [ label =" a "];
+  q2 -> q4 ;
+  q4 -> q4 [ label =" b "];
+  }
+ subgraph aut2 {
+  /* Liste des n œ uds avec leurs labels s é par é s par des espaces */
+  l1 [ label =" P "];
+  l2 [ label =" P "];
+  l3 [ label =" Q R "];
+
+  /* Un seul n œ ud initial */
+  l1 [ shape = box ];
+
+  /* Transitions */
+  l1 -> l2 [ label =" a "];
+  l2 -> l3 [ label =" a "];
+  l2 -> l1 [ label =" b "];
+ }
+}
