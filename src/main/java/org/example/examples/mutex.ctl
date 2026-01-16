@@ -1,0 +1,7 @@
+NOT R1              (*must be true *)
+R1 AND R2           (*must be false*)
+EX ( R1 )           (*must be true *)
+E R1 U CS1          (*must be false*)
+A R1 U CS1          (*must be false*)
+AG EF (I1 AND I2)   (*must be true *)
+A R1 U CS2          (*must be false*)
