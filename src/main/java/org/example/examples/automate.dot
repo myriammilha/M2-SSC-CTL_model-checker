@@ -1,0 +1,44 @@
+digraph synchronized_system {
+    subgraph atm {
+    // ATM States
+        q1 [label="ReadyCard"];
+    q2 [label="ReadingPin"];
+    q3 [label="Processing"];
+    q4 [label="DispensingMoney"];
+    q5 [label="ErrorState"];
+    q6 [label="Complete"];
+
+    // Initial state
+        q1 [shape=box];
+
+    // ATM Transitions
+        q1 -> q2 [label="verify"];
+    q2 -> q3 [label="request"];
+    q2 -> q5 [label="reject"];
+    q3 -> q4 [label="approve"];
+    q3 -> q5 [label="deny"];
+    q4 -> q6 [label="finish"];
+    q5 -> q1 [label="reset"];
+    q6 -> q1 [label="reset"];
+    }
+
+    subgraph bank {
+    p1 [label="AvailableAuth"];
+    p2 [label="Checking"];
+    p3 [label="Validating"];
+    p4 [label="Updating"];
+    p5 [label="Failed"];
+    p6 [label="Success"];
+
+    p1 [shape=box];
+
+    p1 -> p2 [label="verify"];
+    p2 -> p3 [label="request"];
+    p2 -> p5 [label="reject"];
+    p3 -> p4 [label="approve"];
+    p3 -> p5 [label="deny"];
+    p4 -> p6 [label="finish"];
+    p5 -> p1 [label="reset"];
+    p6 -> p1 [label="reset"];
+    }
+}
