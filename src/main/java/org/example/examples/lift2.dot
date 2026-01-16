@@ -1,0 +1,71 @@
+//Synchronization by message passing : lift example
+
+digraph lift2{
+
+    
+    
+    /**automaton : cabin
+      *specifies the cabin actions
+      */
+    
+    subgraph cabin{
+        ground [label="ground"];
+        first [label="first"];
+        
+        ground [shape=box];
+
+        ground -> first -> first [label="up"];
+        first -> ground -> ground [label="down"];
+
+    }
+
+    /**automaton : door0
+      *specifies the actions of the ground floor door
+      */
+      subgraph door0{
+        closed0 [label="closed0"];
+        open0 [label="open0"];
+
+        closed0 [shape=box];
+
+        closed0 -> open0 -> open0 [label="open0"];
+        open0 -> closed0 -> closed0 [label="close0"];
+    }
+
+    /**automaton : door1
+      *specifies the actions of the first floor door
+      */
+    subgraph door1{
+        closed1 [label="closed1"];
+        open1 [label="open1"];
+
+        closed1 [shape=box];
+
+        closed1 -> open1 -> open1 [label="open1"];
+        open1 -> closed1 -> closed1 [label="close1"];
+    }
+
+    /**automaton : controller
+      *specifies the lift controller actions
+      */
+    subgraph controller{
+      O0 [label=""];
+      O1 [label=""];
+
+      C0 [label=""];
+      C1 [label=""];
+
+      C0 [shape=box];
+
+      C0 -> O0 [label="open0"];
+      C1 -> O1 [label="open1"];
+      O0 -> C0 [label="close0"];
+      O1 -> C1 [label="close1"];
+
+      C0 -> C1 [label="up"];
+      C1 -> C0 [label="down"];
+
+    }
+    
+    
+}
