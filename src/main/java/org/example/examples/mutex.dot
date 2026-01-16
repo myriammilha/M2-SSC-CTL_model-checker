@@ -1,0 +1,21 @@
+digraph mutex {
+/* Liste des n œ uds avec leurs labels s é par é s par des espaces */
+q0 [ label ="I1 I2"];
+q1 [ label ="I2 R1"];
+q2 [ label ="I1 R2"];
+q3 [ label ="R1 R2"];
+q4 [ label ="CS1 I2"];
+q5 [ label ="CS2 I1"];
+q6 [ label ="CS1 R2"];
+q7 [ label ="CS2 R1"];
+
+
+/* Un seul noeud initial */
+q0 [ shape = box ];
+
+/* Transitions */
+q4 -> q0 -> q1 -> q4 -> q6 -> q2;
+q5 -> q0 -> q2 -> q5 -> q7 -> q1 ;
+q1 -> q3 -> q7 ;
+q2 -> q3 -> q6 ;
+}
