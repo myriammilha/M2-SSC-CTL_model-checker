@@ -1,0 +1,5 @@
+EX ( P )
+EX ( P AND Q )
+E ( NOT Q ) U ( P OR Q )
+E ( P OR Q ) U ( Q AND NOT P )
+A ( EX ( P ) ) U ( A ( P ) U ( NOT Q ) )
