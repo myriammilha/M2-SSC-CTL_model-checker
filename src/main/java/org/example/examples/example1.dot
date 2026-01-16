@@ -1,0 +1,18 @@
+/** Example taken from the first lecture of the course */
+
+digraph example{
+    q0 [label=""];
+    q1 [label="PA"];
+    q2 [label="PB"];
+    q3 [label="PA"];
+
+    q0 [shape=box];
+
+    q0 -> q1 -> q1;
+    q1 -> q2;
+    q2 -> q3;
+    q0 -> q0;
+    q1 -> q0;
+    q2 -> q0;
+
+}
