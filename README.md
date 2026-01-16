@@ -1,7 +1,7 @@
 # Projet : CTL Model Checker - M2 Specification et vérification des systèmes (2024-2025)
 
 ## Présentation du projet
-Ce projet, développé en Java, permet de vérifier des formules CTL sur des automates finis décrits dans un fichier `.dot`. Il a été testé sur Linux Mint 21.1.
+Ce projet, développé en Java, permet de vérifier des formules CTL sur des automates finis décrits dans un fichier `.dot`. Il a été testé sur Linux.
 
 ## Auteur
 - Milha Myriam
