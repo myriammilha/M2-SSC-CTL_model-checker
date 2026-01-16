@@ -1,0 +1,93 @@
+//Synchronization by message passing : lift example
+
+digraph lift{
+
+    /**automaton : controller
+      *specifies the lift controller actions
+      */
+    subgraph controller{
+      open_0 [label=""];
+      open_1 [label=""];
+      open_2 [label=""];
+
+      closed_0 [label=""];
+      closed_1 [label=""];
+      closed_2 [label=""];
+
+      twoToground [label=""];
+      groundToTwo [label=""];
+
+      closed_0 [shape=box];
+
+      closed_0 -> open_0 [label="open0"];
+      closed_1 -> open_1 [label="open1"];
+      closed_2 -> open_2 [label="open2"];
+      open_0 -> closed_0 [label="close0"];
+      open_1 -> closed_1 [label="close1"];
+      open_2 -> closed_2 [label="close2"];
+
+      closed_0 -> closed_1 -> closed_2 [label="up"];
+      closed_2 -> closed_1 -> closed_0 [label="down"];
+
+      closed_0 -> groundToTwo -> closed_2 [label="up"];
+      closed_2 -> twoToground -> closed_0 [label="down"];
+
+    }
+    
+    /**automaton : cabin
+      *specifies the cabin actions
+      */
+    
+    subgraph cabin{
+        ground [label="ground"];
+        first [label="first"];
+        second [label="second"];
+        
+        ground [shape=box];
+
+        ground -> first -> second -> second [label="up"];
+        second -> first -> ground -> ground [label="down"];
+
+    }
+
+    /**automaton : door0
+      *specifies the actions of the ground floor door
+      */
+      subgraph door0{
+        closed0 [label="closed0"];
+        open0 [label="open0"];
+
+        closed0 [shape=box];
+
+        closed0 -> open0 -> open0 [label="open0"];
+        open0 -> closed0 -> closed0 [label="close0"];
+    }
+
+    /**automaton : door1
+      *specifies the actions of the first floor door
+      */
+    subgraph door1{
+        closed1 [label="closed1"];
+        open1 [label="open1"];
+
+        closed1 [shape=box];
+
+        closed1 -> open1 -> open1 [label="open1"];
+        open1 -> closed1 -> closed1 [label="close1"];
+    }
+
+    /**automaton : door2
+      *specifies the actions of the second floor door
+      */
+      subgraph door2{
+        closed2 [label="closed2"];
+        open2 [label="open2"];
+
+        closed2 [shape=box];
+
+        closed2 -> open2 -> open2 [label="open2"];
+        open2 -> closed2 -> closed2 [label="close2"];
+    }
+    
+    
+}
