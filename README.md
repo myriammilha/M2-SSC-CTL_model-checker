@@ -3,9 +3,6 @@
 ## Présentation du projet
 Ce projet, développé en Java, permet de vérifier des formules CTL sur des automates finis décrits dans un fichier `.dot`. Il a été testé sur Linux.
 
-## Auteur
-- Milha Myriam
-
 ## Étapes d'exécution
 
 ### 1. Installation de Java
@@ -70,3 +67,6 @@ java -cp out/production/untitled Main examples/lift2.dot examples/lift2.ctl
 ```bash
 java -cp out/production/untitled Main examples/mutex.dot examples/mutex.ctl
 ```
+
+## Auteur
+- Milha Myriam
